@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourist Dashboard — TerraVista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="icon" href="/static/img/favicon.png">
+
+  <!-- Firebase SDKs (must load before app.js) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="site-header glass">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/static/img/logo.svg" alt="TerraVista" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">TerraVista</span>
+      </a>
+      <nav class="nav">
+        <a href="/explore.html" class="nav-link">Explore</a>
+        <a href="/profile.html" class="nav-link">Profile</a>
+        <a href="/bookings.html" class="nav-link">Bookings</a>
+      </nav>
+      <div class="actions">
+        <button id="logout-btn" class="btn btn-ghost">Logout</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header-dash">
+      <h1 class="section-title">Welcome, <span id="u-name">Traveler</span></h1>
+      <div class="tabs-line">
+        <a href="#" class="active">Recommendations</a>
+        <a href="/explore.html">Explore</a>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <div class="kpi">Upcoming trips: <strong id="kpi-trips">0</strong></div>
+      <div class="kpi">Saved: <strong id="kpi-saved">0</strong></div>
+      <div class="kpi">Messages: <strong id="kpi-msgs">0</strong></div>
+      <div class="kpi">Loyalty: <strong id="kpi-loyalty">—</strong></div>
+    </div>
+
+    <div class="grid cards" id="tourist-recs"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container copy muted">© <span id="year"></span> TerraVista</div>
+  </footer>
+
+  <script src="/static/js/app.js" type="module"></script>
+</body>
+</html>

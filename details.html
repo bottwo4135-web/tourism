@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Place Details — TerraVista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="icon" href="/static/img/favicon.png">
+
+  <!-- Firebase SDKs (must load before app.js) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="site-header glass">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/static/img/logo.svg" alt="TerraVista" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">TerraVista</span>
+      </a>
+      <nav class="nav">
+        <a href="/explore.html" class="nav-link">Explore</a>
+        <a href="/login.html" class="nav-link">Login</a>
+        <a href="/signup.html" class="nav-link">Sign up</a>
+      </nav>
+      <div class="actions">
+        <a href="/owners.html" class="btn btn-ghost">List your place</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="two-col">
+      <div>
+        <img id="detail-img" src="" alt="" style="border-radius:16px; width:100%; height:auto; object-fit:cover" />
+      </div>
+      <div>
+        <h1 class="section-title" id="detail-title">Loading...</h1>
+        <p class="muted" id="detail-meta">—</p>
+        <p id="detail-desc">Loading description...</p>
+        <div class="chips" id="detail-chips"></div>
+        <div class="form-actions" style="margin-top:16px">
+          <button class="btn btn-primary" id="btn-book">Book now</button>
+          <a class="btn btn-ghost" href="#reviews">Read reviews</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:28px">Similar places</h2>
+    <div class="grid cards" id="similar"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container copy muted">© <span id="year"></span> TerraVista</div>
+  </footer>
+
+  <script src="/static/js/app.js" type="module"></script>
+</body>
+</html>
